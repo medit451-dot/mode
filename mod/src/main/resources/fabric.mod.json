@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "wheelislands",
+  "version": "${version}",
+  "name": "Create: Wheel Islands — Kingdoms & Conquest",
+  "description": "Cooperative medieval strategy inside Minecraft: a guaranteed seven-island archipelago, player kingdoms, territories, armies, economy, ships, a self-contained mechanical power system and the giant Wheel of World Events. Standalone: no Create mod required.",
+  "authors": ["Wheel Islands Team"],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/wheelislands/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.wheelislands.WheelIslands"],
+    "client": ["com.wheelislands.client.WheelIslandsClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "wheelislands:block/port_top",
+    "side": "wheelislands:block/port_side"
+  }
+}

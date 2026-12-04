@@ -1,0 +1,8 @@
+.gradle/
+build/
+run/world/
+run/logs/
+run/crash-reports/
+run/config/
+run/mods/
+*.log

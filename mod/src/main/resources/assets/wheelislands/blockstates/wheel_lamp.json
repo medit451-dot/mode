@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "wheelislands:block/wheel_lamp_off"
+    },
+    "lit=true": {
+      "model": "wheelislands:block/wheel_lamp_on"
+    }
+  }
+}

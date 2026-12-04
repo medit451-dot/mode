@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    " L ",
+    "SSS"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bell"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "S": {
+      "item": "minecraft:stone_bricks"
+    }
+  },
+  "result": {
+    "item": "wheelislands:signal_tower",
+    "count": 1
+  }
+}

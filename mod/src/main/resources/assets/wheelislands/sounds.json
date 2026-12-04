@@ -1,0 +1,101 @@
+{
+  "wheel.spin": {
+    "sounds": [
+      {
+        "name": "minecraft:block.piston.extend",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.wheelislands.generic"
+  },
+  "wheel.stop": {
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.land",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.wheelislands.generic"
+  },
+  "mechanism": {
+    "sounds": [
+      {
+        "name": "minecraft:block.chain.hit",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.wheelislands.generic"
+  },
+  "event.good": {
+    "sounds": [
+      {
+        "name": "minecraft:ui.toast.challenge_complete",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.wheelislands.generic"
+  },
+  "event.bad": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.wither.spawn",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.wheelislands.generic"
+  },
+  "event.sea": {
+    "sounds": [
+      {
+        "name": "minecraft:block.conduit.activate",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.wheelislands.generic"
+  },
+  "event.special": {
+    "sounds": [
+      {
+        "name": "minecraft:ui.toast.challenge_complete",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.wheelislands.generic"
+  },
+  "war.declare": {
+    "sounds": [
+      {
+        "name": "minecraft:event.raid.horn",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.wheelislands.generic"
+  },
+  "alarm": {
+    "sounds": [
+      {
+        "name": "minecraft:block.bell.use",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.wheelislands.generic"
+  },
+  "recruit": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.villager.work_armorer",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.wheelislands.generic"
+  },
+  "capture": {
+    "sounds": [
+      {
+        "name": "minecraft:ui.toast.challenge_complete",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.wheelislands.generic"
+  }
+}
