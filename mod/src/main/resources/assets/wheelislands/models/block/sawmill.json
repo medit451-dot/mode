@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "wheelislands:block/sawmill_top",
+    "side": "wheelislands:block/sawmill_side"
+  }
+}

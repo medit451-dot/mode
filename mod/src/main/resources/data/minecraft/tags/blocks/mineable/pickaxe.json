@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "wheelislands:bronze_block",
+    "wheelislands:arsenal",
+    "wheelislands:foundry",
+    "wheelislands:signal_tower",
+    "wheelislands:watchtower",
+    "wheelislands:fortress_wall",
+    "wheelislands:fortress_gate",
+    "wheelislands:cogwheel",
+    "wheelislands:wheel_console",
+    "wheelislands:wheel_lamp"
+  ]
+}

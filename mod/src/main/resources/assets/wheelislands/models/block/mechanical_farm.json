@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "wheelislands:block/mechanical_farm_top",
+    "side": "wheelislands:block/mechanical_farm_side"
+  }
+}

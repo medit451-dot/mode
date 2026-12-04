@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "wheelislands:town_hall",
+    "wheelislands:barracks",
+    "wheelislands:warehouse",
+    "wheelislands:house",
+    "wheelislands:sawmill",
+    "wheelislands:mechanical_farm",
+    "wheelislands:port",
+    "wheelislands:windmill_generator"
+  ]
+}

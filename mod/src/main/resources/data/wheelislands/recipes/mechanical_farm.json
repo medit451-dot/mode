@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "GHG",
+    "DDD"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "G": {
+      "item": "wheelislands:cogwheel"
+    },
+    "H": {
+      "item": "minecraft:iron_hoe"
+    },
+    "D": {
+      "item": "minecraft:dirt"
+    }
+  },
+  "result": {
+    "item": "wheelislands:mechanical_farm",
+    "count": 1
+  }
+}
