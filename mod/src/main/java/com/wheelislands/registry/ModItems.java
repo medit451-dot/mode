@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class ModItems {
-	public static Item CHARTER, COMMAND_STAFF, SPEAR, BRONZE_SWORD, GEAR_ICON, WHEEL_ICON;
+	public static Item CHARTER, COMMAND_STAFF, SPEAR, BRONZE_SWORD, GEAR_ICON, WHEEL_ICON, CANNONBALL;
 	public static Item SHIP_SCOUT, SHIP_TRANSPORT, SHIP_TRADE, SHIP_WAR;
 	private static final List<Item> GROUP_ITEMS = new ArrayList<>();
 
@@ -42,6 +42,7 @@ public final class ModItems {
 		SHIP_TRANSPORT = reg("transport_ship", new ShipItem(new Item.Settings().maxCount(1), ShipType.TRANSPORT), true);
 		SHIP_TRADE = reg("trade_ship", new ShipItem(new Item.Settings().maxCount(1), ShipType.TRADE), true);
 		SHIP_WAR = reg("war_ship", new ShipItem(new Item.Settings().maxCount(1), ShipType.WAR), true);
+		CANNONBALL = reg("cannonball", new Item(new Item.Settings()), true);
 		GEAR_ICON = reg("gear_icon", new Item(new Item.Settings()), false);
 		WHEEL_ICON = reg("wheel_icon", new Item(new Item.Settings()), false);
 

@@ -6,6 +6,7 @@ import com.wheelislands.data.Rel;
 import com.wheelislands.data.Resource;
 import com.wheelislands.data.WIState;
 import com.wheelislands.logic.EconomyManager;
+import com.wheelislands.logic.CannonManager;
 import com.wheelislands.logic.G;
 import com.wheelislands.logic.TerritoryManager;
 import com.wheelislands.logic.Treasury;
@@ -41,6 +42,11 @@ public final class ShipTrade {
 		int destId = TerritoryManager.ownerAt(s, port);
 		Kingdom dest = s.kingdoms.get(destId);
 		if (dest == null) return;
+		// Naval blockade: enemy warships sitting on the harbour stop every delivery.
+		if (CannonManager.blockaded(ship.getServer().getOverworld(), s, port, destId)) {
+			if (ship.age % 200 == 0) G.toKingdom(ship.getServer(), owner, G.tr("msg.wheelislands.port_blockaded", dest.name));
+			return;
+		}
 		if (dest != owner) {
 			Rel r = s.relation(owner.id, dest.id);
 			if (r != Rel.TRADE && r != Rel.ALLIANCE) return;

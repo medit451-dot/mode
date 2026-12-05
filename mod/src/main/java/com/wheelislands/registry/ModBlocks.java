@@ -2,6 +2,7 @@ package com.wheelislands.registry;
 
 import com.wheelislands.WheelIslands;
 import com.wheelislands.block.BuildingBlock;
+import com.wheelislands.block.CannonBlock;
 import com.wheelislands.block.CogwheelBlock;
 import com.wheelislands.block.ControlPointBlock;
 import com.wheelislands.block.KingdomCoreBlock;
@@ -30,7 +31,7 @@ public final class ModBlocks {
 
 	public static Block BRONZE_BLOCK, KINGDOM_CORE, CONTROL_POINT, WHEEL_CORE, WHEEL_CONSOLE, WHEEL_LAMP, COGWHEEL, WINDMILL;
 	public static Block TOWN_HALL, BARRACKS, ARSENAL, WAREHOUSE, HOUSE, SAWMILL, FOUNDRY, FARM, PORT, SIGNAL_TOWER, WATCHTOWER;
-	public static Block FORTRESS_WALL, FORTRESS_GATE;
+	public static Block FORTRESS_WALL, FORTRESS_GATE, CANNON;
 
 	private ModBlocks() {
 	}
@@ -82,5 +83,6 @@ public final class ModBlocks {
 		WATCHTOWER = reg("watchtower", new BuildingBlock(stone(), BuildingType.TOWER));
 		FORTRESS_WALL = reg("fortress_wall", new BuildingBlock(stone().strength(5.0f, 300.0f), BuildingType.WALL));
 		FORTRESS_GATE = reg("fortress_gate", new KingdomGateBlock(metal().nonOpaque().strength(5.0f, 300.0f)));
+		CANNON = reg("cannon", new CannonBlock(metal().strength(4.0f, 300.0f).pistonBehavior(PistonBehavior.BLOCK)));
 	}
 }

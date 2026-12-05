@@ -97,5 +97,23 @@
       }
     ],
     "subtitle": "subtitles.wheelislands.generic"
+  },
+  "cannon.fire": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.wheelislands.generic"
+  },
+  "cannon.load": {
+    "sounds": [
+      {
+        "name": "minecraft:block.iron_trapdoor.close",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.wheelislands.generic"
   }
 }

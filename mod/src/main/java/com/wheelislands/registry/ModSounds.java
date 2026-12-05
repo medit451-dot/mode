@@ -11,7 +11,7 @@ import net.minecraft.util.Identifier;
  * audio files - drop .ogg files into assets/wheelislands/sounds/ and edit sounds.json to replace them.
  */
 public final class ModSounds {
-	public static SoundEvent WHEEL_SPIN, WHEEL_STOP, MECHANISM, EVENT_GOOD, EVENT_BAD, EVENT_SEA, EVENT_SPECIAL, WAR_DECLARE, ALARM, RECRUIT, CAPTURE;
+	public static SoundEvent WHEEL_SPIN, WHEEL_STOP, MECHANISM, EVENT_GOOD, EVENT_BAD, EVENT_SEA, EVENT_SPECIAL, WAR_DECLARE, ALARM, RECRUIT, CAPTURE, CANNON_FIRE, CANNON_LOAD;
 
 	private ModSounds() {
 	}
@@ -33,5 +33,7 @@ public final class ModSounds {
 		ALARM = reg("alarm");
 		RECRUIT = reg("recruit");
 		CAPTURE = reg("capture");
+		CANNON_FIRE = reg("cannon.fire");
+		CANNON_LOAD = reg("cannon.load");
 	}
 }

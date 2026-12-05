@@ -5,6 +5,7 @@ import com.wheelislands.data.ShipType;
 import com.wheelislands.data.WIState;
 import com.wheelislands.logic.G;
 import com.wheelislands.registry.ModItems;
+import com.wheelislands.registry.ModSounds;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityDimensions;
 import net.minecraft.entity.EntityPose;
@@ -125,13 +126,17 @@ public class ShipEntity extends BoatEntity {
 		if (t == ShipType.WAR && WIConfig.get().enableShips) warshipFire();
 	}
 
-	/** Warships fire small fireballs at enemy soldiers / players of kingdoms at war while a crew is aboard. */
+	/**
+	 * Warship broadside: three fireballs per volley, aimed at enemy troops, enemy players and enemy ships.
+	 * A crew is required, so empty hulls do not turn into floating gun platforms.
+	 */
 	private void warshipFire() {
 		if (fireCooldown-- > 0 || getPassengerList().isEmpty() || getServer() == null || getKingdomId() == 0) return;
 		WIState s = G.state(getServer());
-		LivingEntity best = null;
-		double bd = 28 * 28;
-		for (LivingEntity e : getWorld().getEntitiesByClass(LivingEntity.class, getBoundingBox().expand(28, 10, 28),
+		Entity best = null;
+		double bd = 32 * 32;
+
+		for (LivingEntity e : getWorld().getEntitiesByClass(LivingEntity.class, getBoundingBox().expand(32, 12, 32),
 				e -> e.isAlive() && com.wheelislands.logic.ArmyManager.isEnemyOf(s, getKingdomId(), e) && !(e instanceof net.minecraft.entity.mob.HostileEntity))) {
 			double d = squaredDistanceTo(e);
 			if (d < bd) {
@@ -139,12 +144,35 @@ public class ShipEntity extends BoatEntity {
 				best = e;
 			}
 		}
+		// Naval battles: enemy hulls are valid targets, otherwise fleets would never fight each other.
+		for (ShipEntity sh : getWorld().getEntitiesByClass(ShipEntity.class, getBoundingBox().expand(32, 12, 32),
+				sh -> sh != this && sh.getKingdomId() != 0 && s.atWar(getKingdomId(), sh.getKingdomId()))) {
+			double d = squaredDistanceTo(sh);
+			if (d < bd) {
+				bd = d;
+				best = sh;
+			}
+		}
 		if (best == null) return;
-		fireCooldown = 60;
-		Vec3d d = new Vec3d(best.getX() - getX(), best.getBodyY(0.5) - (getY() + 1.0), best.getZ() - getZ());
-		SmallFireballEntity f = new SmallFireballEntity(getWorld(), getX(), getY() + 1.0, getZ(), d.x, d.y, d.z);
-		if (getControllingPassenger() != null) f.setOwner(getControllingPassenger());
-		getWorld().spawnEntity(f);
+		fireCooldown = 80;
+
+		double targetY = best instanceof LivingEntity le ? le.getBodyY(0.5) : best.getY() + 0.5;
+		Vec3d dir = new Vec3d(best.getX() - getX(), targetY - (getY() + 1.0), best.getZ() - getZ());
+		double baseYaw = Math.atan2(dir.z, dir.x);
+		double horizontal = Math.sqrt(dir.x * dir.x + dir.z * dir.z);
+		int shots = 3;
+		for (int i = 0; i < shots; i++) {
+			double spread = Math.toRadians(com.wheelislands.logic.SiegeMath.broadsideOffset(i, shots, 12));
+			double yaw = baseYaw + spread;
+			Vec3d v = new Vec3d(Math.cos(yaw) * horizontal, dir.y, Math.sin(yaw) * horizontal);
+			SmallFireballEntity f = new SmallFireballEntity(getWorld(), getX(), getY() + 1.0, getZ(), v.x, v.y, v.z);
+			if (getControllingPassenger() != null) f.setOwner(getControllingPassenger());
+			getWorld().spawnEntity(f);
+		}
+		if (getWorld() instanceof net.minecraft.server.world.ServerWorld sw) {
+			sw.spawnParticles(net.minecraft.particle.ParticleTypes.LARGE_SMOKE, getX(), getY() + 1.2, getZ(), 12, 0.6, 0.3, 0.6, 0.02);
+			sw.playSound(null, getX(), getY(), getZ(), ModSounds.CANNON_FIRE, net.minecraft.sound.SoundCategory.NEUTRAL, 2.0f, 1.1f);
+		}
 	}
 
 	public boolean mayUse(ServerPlayerEntity p) {
