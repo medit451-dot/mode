@@ -54,6 +54,12 @@ public class WIConfig {
 	public double capitalCaptureFactor = 3.0;
 	public boolean warBlockBreaking = true;
 	public boolean pvpOnlyAtWar = true;
+	// ---------- Siege guns ----------
+	public boolean enableCannons = true;
+	public int cannonRange = 32;
+	public double cannonDamage = 9.0;
+	public int cannonCooldownTicks = 40;
+
 	public int claimCostGold = 8;
 	public int claimCostWood = 16;
 	public int claimCostStone = 16;
@@ -132,6 +138,9 @@ public class WIConfig {
 		forestIslandSize = clamp(forestIslandSize, 64, 700);
 		mountainIslandSize = clamp(mountainIslandSize, 64, 700);
 		islandRingRadius = clamp(islandRingRadius, 400, 3000);
+		cannonRange = clamp(cannonRange, 8, 96);
+		cannonDamage = clampD(cannonDamage, 1.0, 60.0);
+		cannonCooldownTicks = clamp(cannonCooldownTicks, 10, 200);
 		maxPlayers = clamp(maxPlayers, 1, 64);
 		maxKingdoms = clamp(maxKingdoms, 1, 32);
 		kingdomMaxTerritories = clamp(kingdomMaxTerritories, 1, 500);

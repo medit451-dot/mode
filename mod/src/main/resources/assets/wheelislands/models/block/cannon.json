@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "wheelislands:block/cannon_top",
+    "side": "wheelislands:block/cannon_side",
+    "bottom": "wheelislands:block/cannon_side"
+  }
+}

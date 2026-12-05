@@ -172,6 +172,31 @@ save('block/wheel_console_top.png', (() => { const t = metal([60, 62, 70], 47); 
 save('block/wheel_console_side.png', metal(BRONZE, 48));
 save('block/wheel_lamp_off.png', (() => { const t = metal([90, 70, 40], 49); rect(t, 3, 3, 10, 10, [70, 65, 55]); return t; })());
 save('block/wheel_lamp_on.png', (() => { const t = metal([120, 90, 40], 50); rect(t, 3, 3, 10, 10, [255, 230, 120]); rect(t, 5, 5, 6, 6, [255, 255, 220]); return t; })());
+save('block/cannon_side.png', (() => {
+  const t = metal([80, 84, 92], 61);
+  rect(t, 2, 6, 12, 4, [55, 58, 64]);                    // barrel
+  rect(t, 2, 6, 12, 1, [120, 124, 132]);                 // barrel highlight
+  rect(t, 11, 5, 3, 6, [45, 47, 52]);                    // muzzle
+  rect(t, 3, 11, 9, 4, [110, 80, 50]);                   // carriage
+  for (const [x, y] of [[4, 12], [10, 12]]) { px(t, x, y, [40, 40, 44]); px(t, x, y + 1, [40, 40, 44]); }
+  return t;
+})());
+save('block/cannon_top.png', (() => {
+  const t = metal([90, 94, 102], 62);
+  rect(t, 5, 5, 6, 6, [50, 52, 58]);                     // bore
+  rect(t, 6, 6, 4, 4, [30, 31, 34]);
+  for (const [x, y] of [[2, 2], [13, 2], [2, 13], [13, 13]]) px(t, x, y, [140, 144, 150]);
+  return t;
+})());
+save('item/cannonball.png', (() => {
+  const t = mk();
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    const d = Math.hypot(x - 7.5, y - 7.5);
+    if (d <= 5.6) px(t, x, y, d > 4.6 ? [40, 42, 48] : shade([70, 72, 80], 0.85 + 0.3 * (1 - d / 5.6)));
+  }
+  px(t, 5, 5, [150, 155, 165]); px(t, 6, 4, [130, 135, 145]);
+  return t;
+})());
 save('block/cogwheel_base.png', metal([110, 80, 50], 51));
 save('block/windmill_generator.png', (() => { const t = planks([140, 100, 60], 52); rect(t, 6, 6, 4, 4, BRONZE); return t; })());
 save('item/gear_icon.png', (() => { const t = mk(); gear(t, 8, 8, 6, BRONZE, 2); return t; })());
@@ -269,6 +294,10 @@ cubeAll('bronze_block', 'bronze_block');
 cubeAll('fortress_wall', 'fortress_wall');
 cubeAll('kingdom_core', 'kingdom_core');
 cubeAll('wheel_core', 'wheel_core');
+modelBlock('cannon', { parent: 'minecraft:block/cube_bottom_top', textures: { top: `${NS}:block/cannon_top`, side: `${NS}:block/cannon_side`, bottom: `${NS}:block/cannon_side` } });
+// one variant for every ammo value: the barrel does not change shape when it is loaded
+state('cannon', { '': { model: `${NS}:block/cannon` } });
+blockItem('cannon');
 modelBlock('wheel_console', { parent: 'minecraft:block/cube_bottom_top', textures: { top: `${NS}:block/wheel_console_top`, side: `${NS}:block/wheel_console_side`, bottom: `${NS}:block/wheel_console_side` } });
 state('wheel_console', { '': { model: `${NS}:block/wheel_console` } });
 blockItem('wheel_console');
@@ -326,12 +355,12 @@ for (const [k, parent] of Object.entries(gateModels)) modelBlock('fortress_gate'
 blockItem('fortress_gate');
 json(A('models', 'item', 'gear_icon.json'), { parent: 'minecraft:item/generated', textures: { layer0: `${NS}:item/gear_icon` } });
 json(A('models', 'item', 'wheel_icon.json'), { parent: 'minecraft:item/generated', textures: { layer0: `${NS}:item/wheel_icon` } });
-for (const n of ['royal_charter', 'scout_ship', 'transport_ship', 'trade_ship', 'war_ship']) flatItem(n);
+for (const n of ['royal_charter', 'scout_ship', 'transport_ship', 'trade_ship', 'war_ship', 'cannonball']) flatItem(n);
 for (const n of ['command_staff', 'spear', 'bronze_sword']) flatItem(n, 'minecraft:item/handheld');
 
 // ------------------------------------------------------------------ loot tables for blocks
 const NO_DROP = new Set(['kingdom_core', 'control_point', 'wheel_core', 'wheel_console', 'wheel_lamp']);
-const ALL_BLOCKS = [...BUILDINGS, 'bronze_block', 'fortress_wall', 'fortress_gate', 'kingdom_core', 'control_point', 'wheel_core', 'wheel_console', 'wheel_lamp', 'cogwheel', 'windmill_generator'];
+const ALL_BLOCKS = [...BUILDINGS, 'bronze_block', 'fortress_wall', 'fortress_gate', 'kingdom_core', 'control_point', 'wheel_core', 'wheel_console', 'wheel_lamp', 'cogwheel', 'windmill_generator', 'cannon'];
 for (const id of ALL_BLOCKS) {
   if (NO_DROP.has(id)) continue;
   json(D('loot_tables', 'blocks', id + '.json'), {
@@ -352,7 +381,7 @@ json(D('loot_tables', 'chests', 'island_rare.json'), {
   type: 'minecraft:chest',
   pools: [
     { rolls: { min: 4, max: 7 }, entries: [entry('minecraft:diamond', 8, 2, 5), entry('minecraft:emerald', 10, 4, 10), entry('minecraft:gold_block', 5, 1, 3), entry('minecraft:iron_block', 5, 1, 3), entry('minecraft:enchanted_golden_apple', 1, 1, 1), entry('minecraft:name_tag', 4, 1, 1), entry('minecraft:ancient_debris', 2, 1, 2), entry('minecraft:netherite_scrap', 2, 1, 2)] },
-    { rolls: 1, entries: [entry(`${NS}:command_staff`, 5, 1, 1), entry(`${NS}:scout_ship`, 4, 1, 1), entry(`${NS}:windmill_generator`, 5, 1, 1), entry(`${NS}:bronze_block`, 6, 4, 12)] },
+    { rolls: 1, entries: [entry(`${NS}:command_staff`, 5, 1, 1), entry(`${NS}:scout_ship`, 4, 1, 1), entry(`${NS}:windmill_generator`, 5, 1, 1), entry(`${NS}:bronze_block`, 6, 4, 12), entry(`${NS}:cannon`, 3, 1, 1), entry(`${NS}:cannonball`, 6, 4, 12)] },
   ],
 });
 
@@ -375,6 +404,8 @@ const recipes = [
   ['watchtower', 'shaped', ['SCS', 'SLS', 'SSS'], { S: 'minecraft:stone_bricks', C: 'minecraft:crossbow', L: 'minecraft:ladder' }, null, 1],
   ['fortress_wall', 'shaped', ['SIS', 'SSS'], { S: 'minecraft:stone_bricks', I: 'minecraft:iron_nugget' }, null, 4],
   ['fortress_gate', 'shaped', ['IPI', 'IPI'], { I: 'minecraft:iron_ingot', P: '#minecraft:planks' }, null, 1],
+  ['cannon', 'shaped', ['III', 'BGB', 'SSS'], { I: 'minecraft:iron_ingot', B: `${NS}:bronze_block`, G: 'minecraft:gunpowder', S: 'minecraft:stone_bricks' }, null, 1],
+  ['cannonball', 'shapeless', null, null, ['minecraft:iron_nugget', 'minecraft:iron_nugget', 'minecraft:gunpowder'], 4],
   ['royal_charter', 'shapeless', null, null, ['minecraft:paper', 'minecraft:paper', 'minecraft:gold_ingot', 'minecraft:feather'], 1],
   ['command_staff', 'shaped', [' E ', ' S ', ' S '], { E: 'minecraft:emerald', S: 'minecraft:stick' }, null, 1],
   ['spear', 'shaped', ['  C', ' S ', 'S  '], { C: 'minecraft:copper_ingot', S: 'minecraft:stick' }, null, 1],
@@ -392,7 +423,7 @@ for (const [id, type, pattern, key, ingredients, count] of recipes) {
 }
 
 // ------------------------------------------------------------------ tags
-const pick = ['bronze_block', 'arsenal', 'foundry', 'signal_tower', 'watchtower', 'fortress_wall', 'fortress_gate', 'cogwheel', 'wheel_console', 'wheel_lamp'];
+const pick = ['bronze_block', 'cannon', 'arsenal', 'foundry', 'signal_tower', 'watchtower', 'fortress_wall', 'fortress_gate', 'cogwheel', 'wheel_console', 'wheel_lamp'];
 const axe = ['town_hall', 'barracks', 'warehouse', 'house', 'sawmill', 'mechanical_farm', 'port', 'windmill_generator'];
 write(path.join(ROOT, 'data', 'minecraft', 'tags', 'blocks', 'mineable', 'pickaxe.json'), JSON.stringify({ replace: false, values: pick.map((n) => `${NS}:${n}`) }, null, 2));
 write(path.join(ROOT, 'data', 'minecraft', 'tags', 'blocks', 'mineable', 'axe.json'), JSON.stringify({ replace: false, values: axe.map((n) => `${NS}:${n}`) }, null, 2));
@@ -422,5 +453,7 @@ json(A('sounds.json'), {
   alarm: ev('minecraft:block.bell.use'),
   recruit: ev('minecraft:entity.villager.work_armorer'),
   capture: ev('minecraft:ui.toast.challenge_complete'),
+  'cannon.fire': ev('minecraft:entity.generic.explode'),
+  'cannon.load': ev('minecraft:block.iron_trapdoor.close'),
 });
 console.log('assets generated in', ROOT);

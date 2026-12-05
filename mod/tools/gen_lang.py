@@ -35,6 +35,7 @@ for k, en, ru in [
     ('watchtower', 'Watchtower', 'Сторожевая башня'),
     ('fortress_wall', 'Fortress Wall', 'Крепостная стена'),
     ('fortress_gate', 'Fortress Gate', 'Крепостные ворота'),
+    ('cannon', 'Coastal Cannon', 'Береговая пушка'),
 ]:
     add('block.%s.%s' % (NS, k), en, ru)
 for k, en, ru in [
@@ -42,6 +43,7 @@ for k, en, ru in [
     ('command_staff', "Marshal's Staff", 'Жезл маршала'),
     ('spear', 'Spear', 'Копьё'),
     ('bronze_sword', 'Bronze Sword', 'Бронзовый меч'),
+    ('cannonball', 'Cannonball', 'Пушечное ядро'),
     ('scout_ship', 'Scout Ship', 'Разведывательный корабль'),
     ('transport_ship', 'Transport Ship', 'Транспортный корабль'),
     ('trade_ship', 'Trade Ship', 'Торговый корабль'),
@@ -189,6 +191,11 @@ msgs = [
     ('powered', 'Powered by the mechanical network.', 'Питание от механической сети есть.'),
     ('unpowered', 'No power: connect a Windmill Generator with cogwheels.', 'Нет питания: подключите ветряной генератор шестернями.'),
     ('building_info', '%1$s', '%1$s'),
+    ('cannon_loaded', 'Cannon loaded: %1$s / %2$s cannonballs.', 'Пушка заряжена: %1$s / %2$s ядер.'),
+    ('cannon_full', 'The cannon is full (%1$s cannonballs).', 'Пушка заряжена полностью (%1$s ядер).'),
+    ('cannon_info', 'Cannon: %1$s / %2$s ammo, range %3$s blocks, ~%4$s damage. Needs an Arsenal, fires only at enemies you are at war with.', 'Пушка: %1$s / %2$s ядер, дальность %3$s блоков, ~%4$s урона. Нужен Арсенал, стреляет только по врагам, с которыми идёт война.'),
+    ('cannon_unclaimed', 'This cannon stands on neutral land and will not fire. Place it inside your territory.', 'Пушка стоит на нейтральной земле и стрелять не будет. Поставьте её на своей территории.'),
+    ('port_blockaded', 'Your delivery to %1$s was blocked: the harbour is under naval blockade!', 'Доставка в %1$s сорвана: порт в морской блокаде!'),
     ('kingdom_founded', 'The kingdom %1$s was founded by %2$s!', 'Основано королевство %1$s! Основатель: %2$s.'),
     ('invite_click', '[Accept]', '[Принять]'),
     ('invited', '%2$s invites you to join %1$s.', '%2$s приглашает вас в королевство %1$s.'),
@@ -427,7 +434,8 @@ cfg_ru = {
     'wheelCooldownMinutes': 'Перезарядка Колеса (мин)', 'wheelSpinSeconds': 'Время вращения Колеса (сек)', 'wheelCostGold': 'Стоимость запуска Колеса (золото)',
     'eventDurationMultiplier': 'Множитель длительности событий', 'wheelKingOrGeneralOnly': 'Колесо только для короля и генерала', 'wheelUseRange': 'Дальность запуска Колеса',
     'enableKingdoms': 'Система королевств', 'enableTerritories': 'Система территорий', 'enableWar': 'Система войны', 'enableArmies': 'Армии',
-    'enableEconomy': 'Экономика', 'enableMechanics': 'Механическая энергия', 'enableShips': 'Корабли', 'enableWheel': 'Колесо событий', 'enableCastleBuilder': 'Автопостройка замка',
+    'enableEconomy': 'Экономика', 'enableMechanics': 'Механическая энергия', 'enableShips': 'Корабли', 'enableWheel': 'Колесо событий', 'enableCastleBuilder': 'Автопостройка замка', 'enableCannons': 'Пушки', 'cannonRange': 'Дальность пушек',
+    'cannonDamage': 'Урон пушек', 'cannonCooldownTicks': 'Перезарядка пушек (тики)',
 }
 cfg_en = {
     'centralIslandSize': 'Central island size', 'snowIslandSize': 'Snow island size', 'jungleIslandSize': 'Jungle island size',
@@ -443,7 +451,8 @@ cfg_en = {
     'wheelCooldownMinutes': 'Wheel cooldown (minutes)', 'wheelSpinSeconds': 'Wheel spin time (seconds)', 'wheelCostGold': 'Wheel start cost (gold)',
     'eventDurationMultiplier': 'Event duration multiplier', 'wheelKingOrGeneralOnly': 'Wheel: king and general only', 'wheelUseRange': 'Wheel use range',
     'enableKingdoms': 'Kingdom system', 'enableTerritories': 'Territory system', 'enableWar': 'War system', 'enableArmies': 'Armies',
-    'enableEconomy': 'Economy', 'enableMechanics': 'Mechanical power', 'enableShips': 'Ships', 'enableWheel': 'Wheel of events', 'enableCastleBuilder': 'Automatic castle building',
+    'enableEconomy': 'Economy', 'enableMechanics': 'Mechanical power', 'enableShips': 'Ships', 'enableWheel': 'Wheel of events', 'enableCastleBuilder': 'Automatic castle building', 'enableCannons': 'Cannons', 'cannonRange': 'Cannon range',
+    'cannonDamage': 'Cannon damage', 'cannonCooldownTicks': 'Cannon reload (ticks)',
 }
 missing = sorted(set(cfg_ru) - set(cfg_en))
 if missing:
