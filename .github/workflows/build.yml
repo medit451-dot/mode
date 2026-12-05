@@ -6,6 +6,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Needed so the job can publish the built jar to the "latest" release on pushes to main.
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -40,3 +44,22 @@ jobs:
           name: wheel-islands-jar
           path: mod/build/libs/*.jar
           if-no-files-found: warn
+
+      # Always-on download link: every build of main refreshes the same "latest" release,
+      # so players can just grab the jar from Releases without touching Actions.
+      - name: Publish jar to the "latest" release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -e
+          gh release view latest --repo "$REPO" >/dev/null 2>&1 || \
+            gh release create latest --repo "$REPO" \
+              --title "Wheel Islands — последняя сборка" \
+              --notes "Готовый мод для Minecraft 1.20.1 (Fabric). Просто скачай jar ниже и положи его в папку .minecraft/mods. Рядом нужен Fabric API 0.92.2+1.20.1 и Fabric Loader 0.15+.
+
+          Этот релиз обновляется автоматически при каждой сборке ветки main." \
+              --target main
+          gh release upload latest build/libs/*.jar --repo "$REPO" --clobber
+          echo "Release 'latest' updated: https://github.com/$REPO/releases/latest"
